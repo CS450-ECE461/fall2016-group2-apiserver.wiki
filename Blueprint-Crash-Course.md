@@ -6,16 +6,16 @@ Models represent the individual entities that will exist within your application
 
 Example:
 ```
-var blueprint = require ('@onehilltech/blueprint')
+var mongodb = require ('@onehilltech/blueprint-mongodb')
   ;
 
-var schema = new blueprint.Schema({
+var schema = new mongodb.Schema({
   first_name: {type: String, required: true, trim: true, default: 'New'},
   last_name: {type: String, required: true, trim: true, default: 'User'},
 });
 
 const COLLECTION_NAME = 'user';
-module.exports = exports = blueprint.model (COLLECTION_NAME, schema);
+module.exports = exports = mongodb.model (COLLECTION_NAME, schema);
 ```
 
 With this created, in another file where you wish to create a User entry in the database:
@@ -83,8 +83,8 @@ Now luckily, Blueprint already provides a subclass of Controller called Resource
 
 ```
 var blueprint = require ('@onehilltech/blueprint')
-  , ResourceController = blueprint.ResourceController
-  ;
+  , mongodb = require ('@onehilltech/blueprint-mongodb')
+  , ResourceController = mongodb.ResourceController
 
 var User = require ('../models/User')
   ;
@@ -149,6 +149,27 @@ module.exports = exports = {
     }
   }
 };
+```
+
+## Requests
+The format of requests which send data have to match a specified standard, here is an example:
+```
+POST /users
+{
+   "User": {
+      "first_name": "Danny",
+      "last_name": "Peck"
+   }
+}
+
+response:
+[
+    {
+       "_id": "581383291e2ec40a94b1f5a3",
+       "first_name": "Danny",
+       "last_name": "Peck"
+    }
+]
 ```
 
 So the total workflow looks like this: 
