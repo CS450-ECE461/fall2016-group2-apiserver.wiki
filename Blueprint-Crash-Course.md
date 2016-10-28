@@ -46,7 +46,7 @@ For more information on how to use Mongoose.js, see [Mongoose.js](http://mongoos
 Controllers are the component that actually handle incoming requests. The Controller will directly work with the Models to perform a particular task.  For example, say the application receives a request to retrieve a particular user. You would implement a method on the Controller that uses the User Model to perform the query and then return it to the client.
 ```
 var blueprint = require ('@onehilltech/blueprint')
-  , Game = require ('../models/User')
+  , User = require ('../models/User')
   ;
 
 function UserController () {
@@ -65,7 +65,7 @@ function UserController () {
 blueprint.controller (UserController, ResourceController);
 
 UserController.prototype.getUser = function (req, res) {
-  user.findOne({first_name: 'Danny'}, function(err, user) {
+  User.findOne({first_name: 'Danny'}, function(err, user) {
     if (err) {
       winston.error('failed to retrieve user');
     }
