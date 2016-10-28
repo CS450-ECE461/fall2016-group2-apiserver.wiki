@@ -81,7 +81,7 @@ var User = require ('../models/User')
   ;
 
 // this code effectively subclasses ResourceController with the specific information below
-function HABCController () {
+function UserController () {
   ResourceController.call (this, {name: 'user', model: User});
 }
 
