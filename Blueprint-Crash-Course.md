@@ -50,10 +50,19 @@ var blueprint = require ('@onehilltech/blueprint')
   ;
 
 function UserController () {
+  /** 
+   * the function.call is used as a way to chain constructors
+   * because we want UserController to inherit from BaseController
+   * this simulates the calling of parent constructors
+   */
   blueprint.BaseController.call (this);
 }
 
-blueprint.controller (UserController);
+/**
+ * the controller function is a helper method to define different controllers.
+ * This method ensures the controller is an instance of BaseController.
+ */
+blueprint.controller (UserController, ResourceController);
 
 UserController.prototype.getUser = function (req, res) {
   user.findOne({first_name: 'Danny'}, function(err, user) {
