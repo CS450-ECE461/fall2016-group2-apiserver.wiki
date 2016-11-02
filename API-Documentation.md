@@ -130,7 +130,7 @@ Response
   }
 }
 ```
-POST /gatekeeper/v1/oauth2/token
+POST /gatekeeper/v1/oauth2/token for client access_token
 ```JavaScript
 {
   "grant_type": "client_credentials",
@@ -138,7 +138,17 @@ POST /gatekeeper/v1/oauth2/token
   "client_secret": "secret"
 }
 ```
-**Note:** grant_type is set to "client_credentials" for retrieving client access_tokens (the admin and user portals are clients), and grant_type is set to "password" for retrieving user access_tokens.
+**Note:** grant_type is set to "client_credentials" for retrieving client access_tokens (the admin and user portals are clients)
+
+POST /gatekeeper/v1/oauth2/token for user access_token
+```JavaScript
+{
+  "grant_type" : "password",
+  "username" : "djpeck",
+  "password": "DennisNedry",
+  "client_id": "id"
+}
+```
 
 Response
 ```JavaScript
