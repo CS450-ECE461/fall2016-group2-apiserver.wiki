@@ -33,7 +33,9 @@ Response
 }
 ```
 GET /users/:userId
+
 Url: /users/5814efa0bc7a3a0cab87354f
+
 Response
 ```JavaScript
 {
@@ -70,7 +72,9 @@ Response
 }
 ```
 PUT /users/:userId
+
 Url: /users/5819e4595c6985167dddcb7d
+
 ```JavaScript
 {
    "user": {
