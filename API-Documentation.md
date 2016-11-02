@@ -17,10 +17,39 @@ This document will provide the backend apiserver's interface.
 | Authorization|  "bearer " + access_token  |
 
 #### Format
+GET / users
+Response
+```JavaScript
+{
+  "users": [
+    {
+      "_id": "5814efa0bc7a3a0cab87354f",
+      "email": "djpeck@iupui.edu",
+      "username": "djpeck",
+      "password": "DennisNedry",
+      "job_title": "Software Engineer"
+    }
+  ]
+}
+```
+GET /users/:userId
+Url: /users/5814efa0bc7a3a0cab87354f
+Response
+```JavaScript
+{
+  "user": {
+    "_id": "5814efa0bc7a3a0cab87354f",
+    "email": "djpeck@iupui.edu",
+    "username": "djpeck",
+    "password": "DennisNedry",
+    "job_title": "Software Engineer"
+  }
+}
+```
 POST /users
 ```JavaScript
 {
-   "User": {
+   "user": {
       "email" : "djpeck@iupui.edu",
       "username": "djpeck",
       "password": "DennisNedry",
@@ -30,35 +59,38 @@ POST /users
 ```
 Response
 ```JavaScript
-[
-    {
-       "_id": "581383291e2ec40a94b1f5a3",
-       "email" : "djpeck@iupui.edu",
-       "username": "djpeck",
-       "password": "DennisNedry",
-       "job_title": "Software Engineer"
-    }
-]
+{
+  "user": {
+    "email": "djpeck@iupui.edu",
+    "username": "djpeck",
+    "password": "DennisNedry",
+    "job_title": "Software Engineer",
+    "_id": "5819e4595c6985167dddcb7d"
+  }
+}
 ```
 PUT /users/:userId
+Url: /users/5819e4595c6985167dddcb7d
 ```JavaScript
 {
-   "User": {
+   "user": {
       "email" : "djpeck@iupui.edu",
       "username": "djpeck",
       "password": "DennisNedry",
-      "job_title": "Software Engineer"
+      "job_title": "Project Manager"
    }
 }
 ```
 Response
 ```JavaScript
 {
-   "_id": "581383291e2ec40a94b1f5a3",
-   "email" : "djpeck@iupui.edu",
-   "username": "djpeck",
-   "password": "DennisNedry",
-   "job_title": "Software Engineer"
+  "user": {
+    "_id": "5819e4595c6985167dddcb7d",
+    "email": "djpeck@iupui.edu",
+    "username": "djpeck",
+    "password": "DennisNedry",
+    "job_title": "Project Manager"
+  }
 }
 ```
 
