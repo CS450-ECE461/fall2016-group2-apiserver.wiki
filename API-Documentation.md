@@ -64,11 +64,11 @@ Response
 
 ### Gatekeeper
 #### Major Routes
-| type   |            route             |   method   |     Authenticated    |
-|--------|------------------------------|------------|----------------------|
-| POST   | /gatekeeper/v1/accounts      |   create   | false (requires role)|
-| POST   | /gatekeeper/v1/oauth2/token  | issueToken | true                 |
-| POST   | /gatekeeper/v1/oauth2/logout | logoutUser | true                 |
+| type   |            route             |   method   |     Authenticated     |
+|--------|------------------------------|------------|-----------------------|
+| POST   | /gatekeeper/v1/accounts      |   create   | requires client role  |
+| POST   | /gatekeeper/v1/oauth2/token  | issueToken | requires client token |
+| POST   | /gatekeeper/v1/oauth2/logout | logoutUser | requires user token   |
 
 **Note:** /gatekeeper/v1/accounts has all of the basic crud routes for interacting with Users.
 
