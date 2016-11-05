@@ -108,6 +108,46 @@ This will provide all of the different requests under these routes:
 | PUT    | /users/:userId | update |
 | DELETE | /users/:userId | delete |
 
+There is also support for giving these methods functions to run before the actual methods are run, for example, checking to see if a username is already taken:
+
+```
+var blueprint = require ('@onehilltech/blueprint')
+  , mongodb = require ('@onehilltech/blueprint-mongodb')
+  , ResourceController = mongodb.ResourceController
+
+var User = require ('../models/User')
+  ;
+
+// this code effectively subclasses ResourceController with the specific information below
+function UserController () {
+  ResourceController.call (this, {name: 'user', model: User});
+}
+
+blueprint.controller (UserController, ResourceController);
+
+UserController.prototype.create = function () {
+  var opts = {
+    on: {
+      preCreate: function (req, doc, callback) {
+        User.findOne ({ username: req.body.username }, function (err, user) {
+          if (err) { return callack (err); }
+
+          if (user) {
+            return callback (new Error ('user already exists'), doc);
+          } else {
+            return callback (null, doc);
+          }
+        });
+      }
+    }
+  };
+
+  return mongodb.ResourceController.prototype.create.call (this, opts);
+};
+
+module.exports = exports = UserController;
+```
+
 Now how do these incoming requests actually get sent to the right controller method?  That is where Routers come into play.
 
 ## Routers
