@@ -1,23 +1,32 @@
 # API Documentation
 This document will provide the backend apiserver's interface.
 
-### Users
-#### Routes
-| type   |     route      | method | Authenticated |
-|--------|----------------|--------|---------------|
-| POST   | /users         | create |     true      |
-| GET    | /users         | getAll |     true      |
-| GET    | /users/:userId | getOne |     true      |
-| PUT    | /users/:userId | update |     true      |
-| DELETE | /users/:userId | delete |     true      |
-
+### Authentication
+All authenticated routes (/v1/...) require the Authorization header.
 #### Headers
 |      key     |           value            |
 |--------------|----------------------------|
 | Authorization|  "bearer " + access_token  |
 
+### Users
+#### Non Admin Routes
+| type   |     route         | method | Authenticated |
+|--------|-------------------|--------|---------------|
+| GET    | /v1/users         | getAll |     true      |
+| GET    | /v1/users/:userId | getOne |     true      |
+| PUT    | /v1/users/:userId | update |     true      |
+
+#### Admin Routes
+| type   |         route           | method | Authenticated |
+|--------|-------------------------|--------|---------------|
+| POST   | /v1/admin/users         | create |     true      |
+| GET    | /v1/admin/users         | getAll |     true      |
+| GET    | /v1/admin/users/:userId | getOne |     true      |
+| PUT    | /v1/admin/users/:userId | update |     true      |
+| DELETE | /v1/admin/users/:userId | delete |     true      |
+
 #### Format
-GET / users
+GET /v1/users
 Response
 ```JavaScript
 {
@@ -27,12 +36,13 @@ Response
       "email": "djpeck@iupui.edu",
       "username": "djpeck",
       "password": "DennisNedry",
-      "job_title": "Software Engineer"
+      "job_title": "Software Engineer",
+      "role": "user"
     }
   ]
 }
 ```
-GET /users/:userId
+GET /v1/users/:userId
 
 route: /users/5814efa0bc7a3a0cab87354f
 
@@ -44,18 +54,20 @@ Response
     "email": "djpeck@iupui.edu",
     "username": "djpeck",
     "password": "DennisNedry",
-    "job_title": "Software Engineer"
+    "job_title": "Software Engineer",
+    "role": "user"
   }
 }
 ```
-POST /users
+POST /v1/admin/users
 ```JavaScript
 {
    "user": {
       "email" : "djpeck@iupui.edu",
       "username": "djpeck",
       "password": "DennisNedry",
-      "job_title": "Software Engineer"
+      "job_title": "Software Engineer",
+      "role": "user"
    }
 }
 ```
@@ -67,11 +79,12 @@ Response
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Software Engineer",
+    "role": "user",
     "_id": "5819e4595c6985167dddcb7d"
   }
 }
 ```
-PUT /users/:userId
+PUT /v1/users/:userId
 
 route: /users/5819e4595c6985167dddcb7d
 
@@ -82,6 +95,7 @@ route: /users/5819e4595c6985167dddcb7d
       "username": "djpeck",
       "password": "DennisNedry",
       "job_title": "Project Manager"
+      "role": "user"
    }
 }
 ```
@@ -94,30 +108,34 @@ Response
     "username": "djpeck",
     "password": "DennisNedry",
     "job_title": "Project Manager"
+    "role": "user"
   }
 }
 ```
 
-### Gatekeeper
-#### Major Routes
-| type   |            route             |   method   |     Authenticated     |
-|--------|------------------------------|------------|-----------------------|
-| POST   | /gatekeeper/v1/accounts      |   create   | requires client role  |
-| POST   | /gatekeeper/v1/oauth2/token  | issueToken | requires client token |
-| POST   | /gatekeeper/v1/oauth2/logout | logoutUser | requires user token   |
+DELETE /v1/admin/users/:userId
 
-**Note:** /gatekeeper/v1/accounts has all of the basic crud routes for interacting with Users.
+Response
 
-#### Headers
-|      key     |           value            |
-|--------------|----------------------------|
-| Authorization|  "bearer " + access_token  |
+true or false
+
+### Login
+#### Non Admin Routes
+
+| type   |     route         | method | Authenticated |
+|--------|-------------------|--------|---------------|
+| POST   | /login            | login  |     false     |
+
+#### Admin Routes
+
+| type   |     route         | method | Authenticated |
+|--------|-------------------|--------|---------------|
+| POST   | /admin/login      | login  |     false     |
 
 #### Format
-POST /gatekeeper/v1/accounts
+POST /login
 ```JavaScript
 {
-	"email": "djpeck@iupui.edu",
 	"username": "djpeck",
 	"password": "DenisNedry"
 }
@@ -125,43 +143,19 @@ POST /gatekeeper/v1/accounts
 Response
 ```JavaScript
 {
-  "account": {
-    "_id": "5818d7dca7a6f504699d52ea"
-  }
+  "token": "token"
 }
 ```
-POST /gatekeeper/v1/oauth2/token for client access_token
+POST /admin/login
 ```JavaScript
 {
-  "grant_type": "client_credentials",
-  "client_id": "id",
-  "client_secret": "secret"
+	"username": "adminUsername",
+	"password": "password"
 }
 ```
-**Note:** grant_type is set to "client_credentials" for retrieving client access_tokens (the admin and user portals are clients)
-
-POST /gatekeeper/v1/oauth2/token for user access_token
-```JavaScript
-{
-  "grant_type" : "password",
-  "username" : "djpeck",
-  "password": "DennisNedry",
-  "client_id": "id"
-}
-```
-
 Response
 ```JavaScript
 {
-  "token_type": "Bearer",
-  "access_token": "token"
+  "token": "token"
 }
-```
-POST /gatekeeper/v1/oauth2/logout
-
-**Note:** there is no request body for logout.
-
-Response
-```
-true
 ```
